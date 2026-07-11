@@ -7,6 +7,11 @@ const ProductSchema = new mongoose.Schema(
       unique: true,
       required: true,
     },
+    productId: {
+      type: String,
+      unique: true,
+      required: true,
+    },
     slug: {
       type: String,
       unique: true,
@@ -24,11 +29,13 @@ const ProductSchema = new mongoose.Schema(
     category: {
       type: String,
       required: [true, 'Category is required'],
-      enum: ['women', 'men', 'kids'],
+      lowercase: true,
+      trim: true,
     },
     subCategory: {
       type: String,
-      enum: ['clothes', 'sandals', 'slippers', 'shoes'],
+      lowercase: true,
+      trim: true,
     },
     trending: {
       type: Boolean,

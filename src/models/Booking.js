@@ -2,11 +2,17 @@ const mongoose = require('mongoose');
 
 const BookingSchema = new mongoose.Schema(
   {
+    // Optional for guest bookings
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
-      required: true,
     },
+    // Guest customer info
+    customerName: { type: String },
+    customerEmail: { type: String },
+    customerPhone: { type: String },
+    isGuestBooking: { type: Boolean, default: false },
+    // Single product (legacy / direct product booking)
     productId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Product',
@@ -21,9 +27,21 @@ const BookingSchema = new mongoose.Schema(
       default: 1,
     },
     image: String,
+    // Multiple items (cart booking)
+    items: [
+      {
+        productId: String,
+        productName: String,
+        price: Number,
+        quantity: { type: Number, default: 1 },
+        color: String,
+        size: String,
+        image: String,
+      },
+    ],
     status: {
       type: String,
-      enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],
+      enum: ['pending', 'confirmed', 'visited', 'cancelled'],
       default: 'pending',
     },
     bookingDate: {

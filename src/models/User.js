@@ -35,6 +35,11 @@ const UserSchema = new mongoose.Schema(
     },
     phoneNumbers: [String],
     profileImage: String,
+    role: {
+      type: String,
+      enum: ['user', 'admin'],
+      default: 'user',
+    },
     isActive: {
       type: Boolean,
       default: true,

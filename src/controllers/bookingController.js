@@ -2,6 +2,16 @@ const bookingService = require('../services/bookingService');
 const { sendSuccess, sendError } = require('../utils/response');
 
 class BookingController {
+  async createGuestBooking(req, res) {
+    try {
+      const userId = req.user?.userId ?? null;
+      const booking = await bookingService.createGuestBooking(req.body, userId);
+      sendSuccess(res, 'Booking created successfully', booking, 201);
+    } catch (error) {
+      sendError(res, error.message, 400);
+    }
+  }
+
   async createBooking(req, res) {
     try {
       const userId = req.user.userId;

@@ -2,8 +2,12 @@ const express = require('express');
 const router = express.Router();
 const bookingController = require('../controllers/bookingController');
 const authMiddleware = require('../middleware/authMiddleware');
+const optionalAuthMiddleware = require('../middleware/optionalAuthMiddleware');
 
-// All booking routes require authentication
+// Guest booking — links to user account if auth token is present
+router.post('/guest', optionalAuthMiddleware, bookingController.createGuestBooking);
+
+// All booking routes below require authentication
 router.use(authMiddleware);
 
 // User routes

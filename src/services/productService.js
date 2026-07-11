@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Product = require('../models/Product');
 
 class ProductService {
@@ -74,7 +75,12 @@ class ProductService {
   }
 
   async createProduct(productData) {
-    const product = new Product(productData);
+    const productId = 'PROD-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+    const product = new Product({
+      id: new mongoose.Types.ObjectId().toString(),
+      productId,
+      ...productData,
+    });
     await product.save();
     return product;
   }
